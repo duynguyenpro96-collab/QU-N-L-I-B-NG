@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="POLY CHAMPION CUP 2026"><meta property="og:description" content="Giải bóng đá sân 5 · FPT Polytechnic Đồng Nai. Đăng ký đội, lịch thi đấu, kết quả, bảng xếp hạng."><meta property="og:image" content="https://polychampioncup2026.vercel.app/kv.png"><meta name="twitter:card" content="summary_large_image">
+<title>POLY CHAMPION CUP 2026 | FPT Polytechnic Đồng Nai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a1f;--bg2:#0b1233;--card:#101a45;--line:#223066;--tx:#f3f5ff;--mu:#9aa5d1;--gold:#f5c04a;--gold2:#ffd77a;--blue:#3d5afe;--red:#ff3b5c;--ok:#35d07f;--f:'Barlow Condensed','Arial Narrow',Impact,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.hide{display:none!important}.w{max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--f);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.top{background:#000;font-size:12px;color:var(--mu)}.top .w{display:flex;justify-content:space-between;padding:6px 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(6,10,31,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f);font-weight:800;font-size:20px;line-height:1;text-transform:uppercase}
+.logo i{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-style:normal;font-size:13px}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}nav a{padding:20px 12px;font-family:var(--f);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);border-bottom:3px solid transparent;white-space:nowrap}
+nav a:hover,nav a.on{color:#fff;border-color:var(--gold)}nav a.cta{color:#1a1204;background:var(--gold);border:0;border-radius:4px;margin:12px 0 12px 8px;padding:8px 16px}
+.hero{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(6,10,31,.88) 0,rgba(6,10,31,.55) 55%,rgba(6,10,31,.25) 100%),linear-gradient(180deg,rgba(6,10,31,0) 60%,var(--bg) 100%),url('/kv.png'),radial-gradient(900px 420px at 80% -10%,#3d2a9a 0,transparent 60%),radial-gradient(700px 400px at 0 20%,#123a9a 0,transparent 60%),var(--bg2);background-size:cover;background-position:center;border-bottom:1px solid var(--line)}.hero>.w{width:100%}
+.hero .w{padding:56px 18px 40px}.eyebrow{color:var(--gold);font-family:var(--f);font-weight:700;letter-spacing:.3em;font-size:14px;text-transform:uppercase}
+.hero h1{font-size:clamp(44px,9vw,104px);line-height:.92;font-weight:800;margin:10px 0 14px;font-style:italic;background:linear-gradient(#fff,#cfd6ff 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu);max-width:560px;margin:0 0 22px}.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b{display:inline-block;padding:12px 24px;border-radius:4px;font-family:var(--f);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1px solid var(--gold);color:var(--gold);background:transparent}
+.b.p{background:linear-gradient(var(--gold2),var(--gold));color:#1a1204;border-color:var(--gold)}.b:disabled{opacity:.6;cursor:wait}.b.s{padding:7px 14px;font-size:14px;border-color:var(--line);color:var(--tx)}
+.cd{display:flex;gap:10px;margin-top:26px}.cd div{min-width:74px;text-align:center;padding:10px 8px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px}.cd b{display:block;font-family:var(--f);font-size:34px;line-height:1}.cd small{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.tick{background:#000;border-bottom:1px solid var(--line)}.tick .w{display:flex;gap:10px;overflow-x:auto;padding:10px 18px}
+.tk{min-width:210px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:13px}.tk small{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.tk div{display:flex;justify-content:space-between;gap:8px;font-weight:600}.tk b{font-family:var(--f);font-size:18px}
+section.s{padding:34px 0}.sh{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px;border-left:5px solid var(--gold);padding-left:12px}.sh h2{font-size:34px;font-weight:800;line-height:1}.sh a{color:var(--gold);font-family:var(--f);font-weight:700;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stats div{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;color:var(--mu);text-transform:uppercase;font-size:12px;letter-spacing:.08em}.stats b{display:block;font-family:var(--f);font-size:48px;line-height:1;color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chip{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mu);cursor:pointer;font:600 13px Inter}.chip.on{background:var(--gold);color:#1a1204;border-color:var(--gold)}
+.dh{font-family:var(--f);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin:18px 0 8px;font-size:18px}
+.mr{display:grid;grid-template-columns:90px 1fr 92px 1fr 150px;gap:10px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.mt{font-family:var(--f);font-size:22px;font-weight:700;line-height:1}.mt small,.vn small{display:block;font:11px Inter;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.tm{display:flex;align-items:center;gap:10px;font-weight:600}.tm.r{justify-content:flex-end;text-align:right}
+.sc{text-align:center;font-family:var(--f);font-size:28px;font-weight:800;background:#000;border-radius:6px;padding:4px 0;line-height:1.1}.sc small{display:block;font:11px Inter;color:var(--mu)}
+.cr{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--f);font-style:normal;color:#fff;flex:none;border:2px solid rgba(255,255,255,.25)}
+.chip2{display:inline-block;padding:2px 8px;border-radius:4px;font:700 10px Inter;letter-spacing:.08em;background:#223066;color:#cfd6ff}.chip2.live{background:var(--red);color:#fff;animation:p 1.4s infinite}.chip2.up{background:rgba(245,192,74,.15);color:var(--gold)}@keyframes p{50%{opacity:.55}}
+@media(max-width:720px){.mr{grid-template-columns:1fr 70px 1fr;gap:6px}.mt,.vn{grid-column:1/-1;display:flex;gap:8px;align-items:center}.mt{order:-1}.mt small{display:inline}.vn{justify-content:space-between}.tm{flex-direction:column;text-align:center}.tm.r{flex-direction:column-reverse;justify-content:center}}
+table.rk{width:100%;border-collapse:collapse}.rk th{font:600 11px Inter;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}.rk td{text-align:center;padding:10px 6px;border-bottom:1px solid rgba(34,48,102,.6)}.rk td.n{text-align:left;font-weight:700;display:flex;align-items:center;gap:10px}.rk .pt{font-family:var(--f);font-size:20px;font-weight:800;color:var(--gold)}.rk tr.q td:first-child{box-shadow:inset 4px 0 var(--ok)}.tw{overflow-x:auto}.lg{font-size:12px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;background:var(--ok);margin-right:6px;border-radius:2px}
+.br{display:flex;gap:34px;overflow-x:auto;padding:10px 4px 20px;align-items:stretch}.bc{display:flex;flex-direction:column;justify-content:space-around;min-width:220px;gap:14px}.bh{text-align:center;color:var(--gold);font:700 15px var(--f);letter-spacing:.15em}
+.bw{position:relative}.bm{border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}.bm .r{display:flex;justify-content:space-between;gap:8px;padding:8px 12px}.bm .r.w2{color:var(--gold);font-weight:800;background:rgba(245,192,74,.1)}.bm .r.l{opacity:.5}.bm .t{font-size:11px;color:var(--mu);padding:3px 12px;border-top:1px solid var(--line)}
+.bc:not(:last-child) .bw::after,.bc:not(:first-child) .bw::before{content:"";position:absolute;top:50%;width:17px;border-top:2px solid var(--gold);opacity:.4}.bc:not(:last-child) .bw::after{right:-18px}.bc:not(:first-child) .bw::before{left:-18px}
+.champ{text-align:center;margin-top:10px;color:var(--mu)}.champ b{display:block;font:800 30px var(--f);color:var(--gold);text-transform:uppercase}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.tc{text-align:center;padding:22px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}.tc .cr{width:64px;height:64px;font-size:22px;margin:0 auto 10px}.tc b{font:700 20px var(--f);text-transform:uppercase}.tc small{display:block;color:var(--mu)}
+details{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:var(--card);padding:0 14px}summary{cursor:pointer;font:700 20px var(--f);text-transform:uppercase;padding:12px 0;color:var(--gold)}details ul{margin:0 0 12px;padding-left:20px;color:#dfe4ff}details li{margin:5px 0}
+.note{color:var(--mu);font-size:13px}.err{color:var(--red);font-weight:600;margin:8px 0;white-space:pre-wrap}.ok{color:var(--ok)}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px;color:#cfd6ff}input[type=text],input[type=email],input[type=number],input[type=tel],input[type=password]{width:100%;padding:11px;border:1px solid var(--line);border-radius:6px;background:#070d29;color:var(--tx);font:inherit}input:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mg{display:grid;grid-template-columns:2fr 1fr 90px 1fr;gap:10px}@media(max-width:700px){.g2,.mg{grid-template-columns:1fr 1fr}}@media(max-width:480px){.g2{grid-template-columns:1fr}}
+.mem{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;background:#0c1538}.mh{display:flex;justify-content:space-between;align-items:center;font:700 18px var(--f);text-transform:uppercase}
+.ph{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.ph img{width:56px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#070d29}.cap{font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center;margin:0}
+.steps{display:flex;gap:0;margin:0 0 16px}.stp{flex:1;text-align:center;padding:10px 4px;border-bottom:3px solid var(--line);font:700 15px var(--f);text-transform:uppercase;color:var(--mu)}.stp.on{color:var(--gold);border-color:var(--gold)}.stp.dn{color:var(--ok);border-color:var(--ok)}
+.rev td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px}.rev img{width:36px;height:46px;object-fit:cover;border-radius:4px}
+.code{display:inline-block;font:800 40px var(--f);color:var(--gold);letter-spacing:.08em;background:#000;border:1px dashed var(--gold);padding:6px 18px;border-radius:8px}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.7);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:99}
+footer{margin-top:30px;background:#000;border-top:1px solid var(--line);padding:26px 0;color:var(--mu);font-size:13px}footer b{color:var(--tx)}
+</style></head><body>
+<div class="top"><div class="w"><span>FPT Polytechnic Đồng Nai · Phòng Công tác sinh viên</span><span id="upd"></span></div></div>
+<header><div class="w"><a class="logo" href="#home"><i>PCC</i><span>Poly Champion Cup<br><small style="font-size:12px;color:var(--gold);letter-spacing:.3em">2026</small></span></a>
+<nav id="nav"><a href="#home">Trang chủ</a><a href="#matches">Lịch &amp; kết quả</a><a href="#standings">Xếp hạng</a><a href="#bracket">Sơ đồ</a><a href="#teams">Đội bóng</a><a href="#rules">Điều lệ</a><a href="#register" class="cta">Đăng ký</a></nav></div></header>
+
+<main>
+<div id="v-home" class="view">
+  <div class="hero" id="hero"><div class="w"><div class="eyebrow">Giải bóng đá sân 5 · FPT Polytechnic Đồng Nai</div><h1>Poly<br>Champion Cup<br>2026</h1>
+    <p>Giải đấu thường niên dành cho sinh viên. Đăng ký đội, theo dõi lịch thi đấu, kết quả và bảng xếp hạng trực tiếp tại đây.</p>
+    <div class="btns"><a class="b p" href="#register">Đăng ký đội bóng</a><a class="b" href="#matches">Lịch thi đấu</a></div><div class="cd hide" id="cd"></div></div></div>
+  <div class="tick"><div class="w" id="ticker"></div></div>
+  <section class="s"><div class="w"><div class="stats"><div><b id="st-t">0</b>Đội đăng ký</div><div><b id="st-m">0</b>Cầu thủ</div><div><b id="st-g">0</b>Bảng đấu</div><div><b id="st-x">0</b>Trận đã đá</div></div></div></section>
+  <section class="s" style="padding-top:0"><div class="w"><div class="sh"><h2>Trận đấu nổi bật</h2><a href="#matches">Xem tất cả »</a></div><div id="featured"></div></div></section>
+  <section class="s" style="padding-top:0"><div class="w"><div class="card" id="regband" style="display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#1b2a7a,#101a45)"><div><h3 style="font-size:28px">Đăng ký tham gia</h3><div class="note" id="regmsg"></div></div><a class="b p" href="#register">Đăng ký ngay</a></div></div></section>
+</div>
+<div id="v-matches" class="view hide"><section class="s"><div class="w"><div class="sh"><h2>Lịch thi đấu &amp; kết quả</h2></div><div class="chips" id="mf"></div><div id="ml"></div></div></section></div>
+<div id="v-standings" class="view hide"><section class="s"><div class="w"><div class="sh"><h2>Bảng xếp hạng</h2></div><div id="rankBox"></div></div></section></div>
+<div id="v-bracket" class="view hide"><section class="s"><div class="w"><div class="sh"><h2>Sơ đồ giải đấu</h2></div><div id="brBox"></div></div></section></div>
+<div id="v-teams" class="view hide"><section class="s"><div class="w"><div class="sh"><h2>Các đội bóng</h2></div><div id="tgrid"></div></div></section></div>
+<div id="v-rules" class="view hide"><section class="s"><div class="w"><div class="sh"><h2>Điều lệ giải</h2></div><div id="rulesBox"></div><p class="note" id="rulesLink"></p></div></section></div>
+
+<div id="v-register" class="view hide"><section class="s"><div class="w" style="max-width:820px">
+  <div class="sh"><h2>Đăng ký tham gia</h2></div>
+  <div class="chips"><button class="chip on" id="t1" type="button">Đăng ký đội</button><button class="chip" id="t2" type="button">Nộp cam kết đã ký</button></div>
+  <div id="closed" class="card err hide"></div>
+  <div id="p1">
+   <div class="steps"><div class="stp on" id="s1">1. Thông tin đội</div><div class="stp" id="s2">2. Thành viên</div><div class="stp" id="s3">3. Xác nhận</div></div>
+   <div id="st1"><div class="card"><div class="g2">
+    <div><label for="teamName">Tên đội</label><input type="text" id="teamName" maxlength="60"></div><div><label for="khoa">Khóa</label><input type="text" id="khoa" maxlength="30"></div>
+    <div><label for="color">Màu áo đăng ký</label><input type="text" id="color" maxlength="40"></div><div><label for="email">Email đội trưởng</label><input type="email" id="email" maxlength="100"></div></div>
+    <div id="err1" class="err"></div><button class="b p" type="button" id="n1">Tiếp tục</button></div></div>
+   <div id="st2" class="hide"><div class="card"><p class="note" id="rule"></p><div id="members"></div><button class="b s" type="button" id="add">+ Thêm thành viên</button>
+    <div id="err2" class="err"></div><div class="btns" style="margin-top:12px"><button class="b s" type="button" id="b2">Quay lại</button><button class="b p" type="button" id="n2">Tiếp tục</button></div></div></div>
+   <div id="st3" class="hide"><div class="card"><div id="review"></div>
+    <label class="cap" style="margin-top:14px"><input type="checkbox" id="consent"> Tôi xác nhận thông tin chính xác và các thành viên đồng ý cung cấp họ tên, MSSV, số điện thoại, ảnh cho Ban tổ chức để tổ chức giải. Thông tin cá nhân chỉ Ban tổ chức được xem và không công khai trên website.</label>
+    <div id="err3" class="err"></div><div class="btns"><button class="b s" type="button" id="b3">Quay lại</button><button class="b p" type="button" id="submit">Gửi đăng ký</button></div></div></div>
+  </div>
+  <div id="p2" class="hide"><div class="card"><h3 style="font-size:24px;margin-bottom:6px">Nộp bản cam kết đã ký</h3>
+    <p class="note">Dùng mã đăng ký hiển thị sau khi đăng ký và email đội trưởng. Chấp nhận ảnh JPG/PNG (khuyến nghị) hoặc PDF dưới 800 KB.</p>
+    <label for="scode">Mã đăng ký</label><input type="text" id="scode" maxlength="20"><label for="semail">Email đội trưởng</label><input type="email" id="semail" maxlength="100">
+    <label for="sfile">Tệp cam kết đã ký</label><input type="file" id="sfile" accept="image/*,application/pdf"><div id="err4" class="err"></div><button class="b p" type="button" id="ssubmit">Nộp cam kết</button></div></div>
+  <div id="done" class="card hide"></div>
+</div></section></div>
+</main>
+<footer><div class="w"><b>POLY CHAMPION CUP 2026</b> · FPT Polytechnic Đồng Nai<div id="contact"></div><div style="margin-top:6px">Thông tin cá nhân của đội và cầu thủ chỉ Ban tổ chức được truy cập, không công khai trên website.</div></div></footer>
+<div id="busy"><div><b>Đang xử lý…</b><br>Hệ thống đang lưu hồ sơ, vui lòng không đóng trang.</div></div>
+<script src="/print.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mk(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.appendChild(typeof k==='string'?document.createTextNode(k):k));return e;}
+async function apiGet(a){const r=await fetch('/api/'+a);return r.json();}
+async function apiPost(a,p){const r=await fetch('/api/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});return r.json();}
+let CFG={min:5,max:15,requirePhoto:true,status:{open:true,message:''},qualify:2,rules:[],kickoffAt:''},PUB=null,rows=[],step=1,MF='all';
+const TZ='Asia/Ho_Chi_Minh';
+const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h;};
+const crest=n=>'<i class="cr" style="background:hsl('+hue(n)+' 55% 36%)">'+esc(String(n).trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())+'</i>';
+const dkey=m=>m.kickoff?new Date(m.kickoff).toLocaleDateString('vi-VN',{timeZone:TZ,weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}):'Chưa xác định lịch';
+const tkey=m=>m.kickoff?new Date(m.kickoff).toLocaleTimeString('vi-VN',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}):(m.time||'--:--');
+const done=m=>m.s1!=null&&m.s2!=null;
+function badge(m){return m.live?'<span class="chip2 live">LIVE</span>':done(m)?'<span class="chip2">KẾT THÚC</span>':'<span class="chip2 up">SẮP DIỄN RA</span>';}
+function mrow(m){return '<div class="mr"><div class="mt">'+esc(tkey(m))+'<small>'+esc(m.round)+'</small></div><div class="tm r">'+esc(m.t1)+crest(m.t1)+'</div><div class="sc">'+(done(m)?m.s1+' - '+m.s2:'VS')+(m.p1!=null?'<small>pen '+m.p1+'-'+m.p2+'</small>':'')+'</div><div class="tm">'+crest(m.t2)+esc(m.t2)+'</div><div class="vn">'+badge(m)+'<small>'+esc(m.venue)+'</small></div></div>';}
+
+/* ---- Điều hướng ---- */
+const R=['home','matches','standings','bracket','teams','rules','register'];
+function nav(){const h=(location.hash||'#home').slice(1),r=R.includes(h)?h:'home';
+ R.forEach(x=>$('v-'+x).classList.toggle('hide',x!==r));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+ window.scrollTo(0,0);if(['home','matches','standings','bracket','teams'].includes(r))load();}
+window.addEventListener('hashchange',nav);
+function load(){apiGet('public').then(d=>{PUB=d;drawAll();}).catch(()=>{});}
+setInterval(()=>{if(!document.hidden&&['','#home','#matches','#standings','#bracket'].includes(location.hash))load();},60000);
+
+/* ---- Hiển thị công khai ---- */
+function drawAll(){
+ $('st-t').textContent=PUB.counts.teams;$('st-m').textContent=PUB.counts.members;$('st-g').textContent=Object.keys(PUB.groups).length;$('st-x').textContent=PUB.matches.filter(done).length;
+ $('upd').textContent='Cập nhật '+PUB.updated;
+ const up=PUB.matches.filter(m=>!done(m)||m.live),rs=PUB.matches.filter(m=>done(m)&&!m.live);
+ const tk=rs.slice(-3).concat(up.slice(0,5));
+ $('ticker').innerHTML=tk.length?tk.map(m=>'<div class="tk"><small>'+esc(m.round)+' · '+(m.live?'LIVE':done(m)?'KT':esc(tkey(m)))+'</small><div><span>'+esc(m.t1)+'</span><b>'+(done(m)?m.s1:'')+'</b></div><div><span>'+esc(m.t2)+'</span><b>'+(done(m)?m.s2:'')+'</b></div></div>').join(''):'<span class="note">Lịch thi đấu sẽ được công bố.</span>';
+ const f=up.slice(0,3).concat(rs.slice(-3).reverse());
+ $('featured').innerHTML=f.length?f.map(mrow).join(''):'<div class="card note">Lịch thi đấu sẽ được Ban tổ chức công bố sau.</div>';
+ drawMatches();drawRank();drawBracket();drawTeams();
+}
+function drawMatches(){
+ const rounds=['all'].concat([...new Set(PUB.matches.map(m=>m.round))]);
+ $('mf').innerHTML=rounds.map(r=>'<button class="chip'+(r===MF?' on':'')+'" data-r="'+esc(r)+'">'+(r==='all'?'Tất cả':esc(r))+'</button>').join('');
+ const L=PUB.matches.filter(m=>MF==='all'||m.round===MF);let last='',h='';
+ L.forEach(m=>{const k=dkey(m);if(k!==last){h+='<div class="dh">'+esc(k)+'</div>';last=k;}h+=mrow(m);});
+ $('ml').innerHTML=h||'<div class="card note">Chưa có trận đấu nào được công bố.</div>';
+}
+$('mf').onclick=e=>{const b=e.target.closest('button');if(b){MF=b.dataset.r;drawMatches();}};
+function drawRank(){
+ const keys=Object.keys(PUB.groups);
+ $('rankBox').innerHTML=keys.length?keys.map(k=>'<div class="card"><h3 style="font-size:26px;margin-bottom:8px">Bảng '+esc(k)+'</h3><div class="tw"><table class="rk"><tr><th>#</th><th style="text-align:left">Đội</th><th>Trận</th><th>T</th><th>H</th><th>B</th><th>BT</th><th>BB</th><th>HS</th><th>Điểm</th></tr>'+
+  PUB.groups[k].map((t,i)=>'<tr class="'+(i<CFG.qualify?'q':'')+'"><td>'+(i+1)+'</td><td class="n">'+crest(t.name)+esc(t.name)+'</td><td>'+t.p+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+t.gf+'</td><td>'+t.ga+'</td><td>'+(t.gd>0?'+':'')+t.gd+'</td><td class="pt">'+t.pts+'</td></tr>').join('')+
+  '</table></div><div class="lg"><i></i>'+CFG.qualify+' đội đứng đầu bảng đi tiếp. Xếp hạng theo điểm, hiệu số, bàn thắng; trường hợp bằng nhau xét theo điều lệ.</div></div>').join(''):'<div class="card note">Bảng xếp hạng sẽ hiển thị khi Ban tổ chức công bố lịch thi đấu vòng bảng.</div>';
+}
+function bcard(m){const r=(i,t,s,p)=>'<div class="r'+(m&&m.w?(m.w==i?' w2':' l'):'')+'"><span>'+esc(t||'Chờ xác định')+'</span><span>'+(s==null?'–':s+(p!=null?' ('+p+')':''))+'</span></div>';
+ return '<div class="bw"><div class="bm">'+r(1,m&&m.t1,m&&m.s1,m&&m.p1)+r(2,m&&m.t2,m&&m.s2,m&&m.p2)+(m&&(m.kickoff||m.time||m.venue)?'<div class="t">'+esc([m.kickoff?dkey(m).replace(/^[^,]*,\s*/,'')+' '+tkey(m):m.time,m.venue].filter(Boolean).join(' · '))+'</div>':'')+'</div></div>';}
+function drawBracket(){
+ const rd=[['QF','Tứ kết',4],['SF','Bán kết',2],['F','Chung kết',1]];if(PUB.ko.R16.length)rd.unshift(['R16','Vòng 16 đội',8]);
+ let h='<div class="br">'+rd.map(r=>{const L=PUB.ko[r[0]],n=Math.max(r[2],L.length);let c='<div class="bc"><div class="bh">'+r[1].toUpperCase()+'</div>';for(let i=0;i<n;i++)c+=bcard(L[i]);return c+'</div>';}).join('')+'</div>';
+ const f=PUB.ko.F[0];if(f&&f.w)h+='<div class="champ">NHÀ VÔ ĐỊCH<b>🏆 '+esc(f.w==1?f.t1:f.t2)+'</b></div>';
+ if(PUB.ko['3P'].length)h+='<div class="bh" style="margin:14px 0 6px">TRANH HẠNG BA</div><div style="max-width:260px;margin:auto">'+bcard(PUB.ko['3P'][0])+'</div>';
+ $('brBox').innerHTML=h;
+}
+function drawTeams(){
+ $('tgrid').innerHTML=PUB.teams&&PUB.teams.length?'<div class="tg">'+PUB.teams.map(t=>'<div class="tc">'+crest(t.name)+'<b>'+esc(t.name)+'</b><small>'+(t.khoa?'Khóa '+esc(t.khoa):'')+'</small></div>').join('')+'</div>':'<div class="card note">Danh sách đội tham dự sẽ được Ban tổ chức công bố sau khi duyệt hồ sơ. Hiện có '+PUB.counts.teams+' đội đã đăng ký.</div>';
+}
+function drawConfig(){
+ $('rulesBox').innerHTML=CFG.rules.map((r,i)=>'<details'+(i?'':' open')+'><summary>'+esc(r[0])+'</summary><ul>'+r[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('')||'<div class="card note">Điều lệ sẽ được cập nhật.</div>';
+ const l=$('rulesLink');l.textContent='';if(CFG.rulesUrl&&/^https?:\/\//.test(CFG.rulesUrl))l.appendChild(mk('a',{href:CFG.rulesUrl,target:'_blank',rel:'noopener',textContent:'Tải điều lệ đầy đủ (PDF)',style:'color:var(--gold)'}));
+ else l.textContent='Điều lệ chính thức do Phòng CTSV ban hành; nội dung tóm tắt trên đây có thể được cập nhật.';
+ if(CFG.hero&&/^https?:\/\//.test(CFG.hero))$('hero').style.backgroundImage='linear-gradient(90deg,rgba(6,10,31,.88),rgba(6,10,31,.4)),linear-gradient(180deg,rgba(6,10,31,0) 60%,#060a1f),url('+CFG.hero+')';
+ $('contact').textContent=CFG.contact||'';
+ $('regmsg').textContent=CFG.status.open?'Đội trưởng điền thông tin, tải ảnh cầu thủ và nộp bản cam kết có chữ ký.':CFG.status.message;
+ $('rule').textContent='Từ '+CFG.min+' đến '+CFG.max+' thành viên. Số áo từ 1 đến 99, không trùng nhau. Chọn một người làm đội trưởng.';
+ if(!CFG.status.open){$('p1').classList.add('hide');$('t2').click();const c=$('closed');c.classList.remove('hide');c.textContent=CFG.status.message;}
+ rows=[];for(let i=0;i<CFG.min;i++)rows.push(newRow());rows[0].captain=true;render();
+ if(CFG.kickoffAt){const T=new Date(CFG.kickoffAt).getTime();if(T){const cd=$('cd');cd.classList.remove('hide');const tick=()=>{let d=T-Date.now();if(d<=0){cd.innerHTML='<div style="min-width:auto;padding:10px 18px"><b style="font-size:22px">Giải đang diễn ra</b></div>';return;}
+  const v=[[Math.floor(d/864e5),'Ngày'],[Math.floor(d/36e5)%24,'Giờ'],[Math.floor(d/6e4)%60,'Phút'],[Math.floor(d/1e3)%60,'Giây']];cd.innerHTML=v.map(x=>'<div><b>'+String(x[0]).padStart(2,'0')+'</b><small>'+x[1]+'</small></div>').join('');};tick();setInterval(tick,1000);}}
+}
+
+/* ---- Đăng ký ---- */
+function newRow(){return{name:'',mssv:'',jersey:'',phone:'',photo:'',captain:false};}
+function field(lbl,type,val,fn,extra){const w=mk('div');w.appendChild(mk('label',{textContent:lbl}));const i=mk('input',Object.assign({type:type,value:val},extra||{}));i.addEventListener('input',()=>fn(i.value));w.appendChild(i);return w;}
+function render(){
+ const box=$('members');box.textContent='';
+ rows.forEach((r,idx)=>{
+  const card=mk('div',{className:'mem'}),head=mk('div',{className:'mh'},[mk('span',{textContent:'Thành viên '+(idx+1)})]);
+  const rm=mk('button',{className:'b s',type:'button',textContent:'Xóa'});rm.onclick=()=>{if(rows.length<=CFG.min)return;rows.splice(idx,1);if(!rows.some(x=>x.captain))rows[0].captain=true;render();};head.appendChild(rm);card.appendChild(head);
+  const g=mk('div',{className:'mg'});
+  g.appendChild(field('Họ và tên','text',r.name,v=>r.name=v,{maxLength:60}));g.appendChild(field('MSSV','text',r.mssv,v=>r.mssv=v,{maxLength:15}));
+  g.appendChild(field('Số áo','number',r.jersey,v=>r.jersey=v,{min:1,max:99}));g.appendChild(field('Số điện thoại','tel',r.phone,v=>r.phone=v,{maxLength:15}));card.appendChild(g);
+  const ph=mk('div',{className:'ph'}),img=mk('img',{alt:''});if(r.photo)img.src=r.photo;
+  const f=mk('input',{type:'file',accept:'image/*'});
+  f.onchange=async()=>{if(!f.files[0])return;try{r.photo=await toJpeg(f.files[0],600);img.src=r.photo;}catch(e){r.photo='';img.removeAttribute('src');f.value='';alert('Không đọc được ảnh. Vui lòng chọn ảnh JPG hoặc PNG.');}};
+  ph.appendChild(img);ph.appendChild(mk('div',{},[mk('div',{className:'note',textContent:'Ảnh chân dung (ảnh thẻ hoặc ảnh rõ mặt)'}),f]));
+  const cap=mk('label',{className:'cap'}),rd=mk('input',{type:'radio',name:'cap',checked:r.captain});rd.onchange=()=>{rows.forEach(x=>x.captain=false);r.captain=true;};
+  cap.appendChild(rd);cap.appendChild(document.createTextNode(' Đội trưởng'));ph.appendChild(cap);card.appendChild(ph);box.appendChild(card);});
+ $('add').disabled=rows.length>=CFG.max;
+}
+function toJpeg(file,maxSide,q){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(1,maxSide/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q||0.75));};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'));};img.src=url;});}
+function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('read'));r.readAsDataURL(f);});}
+const P=()=>({teamName:$('teamName').value,khoa:$('khoa').value,color:$('color').value,email:$('email').value,consent:$('consent').checked,members:rows.map(r=>({name:r.name,mssv:r.mssv,jersey:r.jersey,phone:r.phone,photo:r.photo,captain:r.captain}))});
+function teamCheck(p){if(!p.teamName.trim())return'Vui lòng nhập tên đội.';if(!p.khoa.trim())return'Vui lòng nhập khóa.';if(!p.color.trim())return'Vui lòng nhập màu áo đăng ký.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim()))return'Email đội trưởng không hợp lệ.';return'';}
+function memCheck(p){
+ if(p.members.length<CFG.min)return'Cần tối thiểu '+CFG.min+' thành viên.';const sm={},sj={};
+ for(let i=0;i<p.members.length;i++){const m=p.members[i],t='Thành viên '+(i+1)+': ',mssv=m.mssv.trim().toUpperCase().replace(/\s/g,'');
+  if(m.name.trim().length<2)return t+'chưa nhập họ tên.';if(!/^[A-Z0-9]{6,12}$/.test(mssv))return t+'MSSV không hợp lệ.';if(sm[mssv])return t+'MSSV bị trùng trong đội.';sm[mssv]=1;
+  const j=parseInt(m.jersey,10);if(!(j>=1&&j<=99))return t+'số áo phải từ 1 đến 99.';if(sj[j])return t+'số áo bị trùng trong đội.';sj[j]=1;
+  if(!/^0\d{9}$/.test(m.phone.replace(/[\s.\-]/g,'')))return t+'số điện thoại không hợp lệ (10 số, bắt đầu bằng 0).';if(CFG.requirePhoto&&!m.photo)return t+'chưa tải ảnh.';}
+ return'';}
+function goStep(n){step=n;[1,2,3].forEach(i=>{$('st'+i).classList.toggle('hide',i!==n);$('s'+i).className='stp'+(i===n?' on':i<n?' dn':'');});window.scrollTo(0,0);
+ if(n===3){const p=P();$('review').innerHTML='<h3 style="font-size:24px">'+esc(p.teamName)+'</h3><div class="note">Khóa '+esc(p.khoa)+' · Áo '+esc(p.color)+' · '+esc(p.email)+'</div><div class="tw"><table class="rev" style="width:100%;margin-top:8px">'+p.members.map((m,i)=>'<tr><td>'+(i+1)+'</td><td>'+(m.photo?'<img src="'+m.photo+'">':'')+'</td><td>'+esc(m.name)+(m.captain?' (ĐT)':'')+'</td><td>'+esc(m.mssv.toUpperCase())+'</td><td>Áo '+esc(m.jersey)+'</td><td>'+esc(m.phone)+'</td></tr>').join('')+'</table></div>';}}
+$('n1').onclick=()=>{const e=teamCheck(P());$('err1').textContent=e;if(!e)goStep(2);};
+$('n2').onclick=()=>{const e=memCheck(P());$('err2').textContent=e;if(!e)goStep(3);};
+$('b2').onclick=()=>goStep(1);$('b3').onclick=()=>goStep(2);
+$('add').onclick=()=>{if(rows.length<CFG.max){rows.push(newRow());render();}};
+function busy(on){$('busy').style.display=on?'flex':'none';}
+function showDone(node){$('p1').classList.add('hide');$('p2').classList.add('hide');const d=$('done');d.classList.remove('hide');d.textContent='';d.appendChild(node);window.scrollTo(0,0);}
+function printBtns(code,p){const t={code:code,teamName:p.teamName,khoa:p.khoa,color:p.color,email:p.email,members:p.members,captain:p.members.find(m=>m.captain)};
+ const d=mk('div',{style:'display:flex;gap:8px;flex-wrap:wrap;margin:12px 0'});
+ [['don','In đơn đăng ký'],['camket','In bản cam kết']].forEach(x=>{const b=mk('button',{className:'b',type:'button',textContent:x[1]});b.onclick=()=>{const w=window.open('','_blank');if(w)printDoc(w,x[0],t);};d.appendChild(b);});return d;}
+$('submit').onclick=async()=>{
+ const p=P();let e=teamCheck(p)||memCheck(p);if(!e&&!p.consent)e='Vui lòng tích xác nhận đồng ý cung cấp thông tin.';$('err3').textContent=e;if(e)return;
+ busy(true);$('submit').disabled=true;
+ try{const r=await apiPost('register',p);if(!r.ok){$('err3').textContent=r.error||'Có lỗi xảy ra.';return;}
+  showDone(mk('div',{},[mk('h3',{className:'ok',textContent:'Đã nhận đăng ký',style:'font-size:30px'}),mk('p',{textContent:'Mã đăng ký của đội:'}),mk('div',{className:'code',textContent:r.code}),
+   mk('p',{textContent:'Vui lòng in đơn đăng ký và bản cam kết, ký tên rồi nộp bản cam kết ở mục "Nộp cam kết đã ký" (cần mã đăng ký và email đội trưởng).'}),printBtns(r.code,p),
+   mk('p',{className:'note',textContent:'Hãy chụp màn hình hoặc ghi lại mã đăng ký (không xem lại được sau khi đóng trang). Cần sửa thông tin sau khi gửi, vui lòng liên hệ Ban tổ chức.'})]));
+ }catch(err){$('err3').textContent='Lỗi kết nối: '+err.message+'. Vui lòng kiểm tra lại, tránh bấm gửi nhiều lần.';}finally{busy(false);$('submit').disabled=false;}};
+$('ssubmit').onclick=async()=>{
+ const f=$('sfile').files[0];if(!$('scode').value.trim()||!$('semail').value.trim()||!f){$('err4').textContent='Vui lòng nhập mã, email và chọn tệp.';return;}
+ if(f.type==='application/pdf'&&f.size>800*1024){$('err4').textContent='PDF quá lớn (tối đa 800 KB). Hãy chụp ảnh bản cam kết rồi nộp ảnh.';return;}
+ $('err4').textContent='';busy(true);$('ssubmit').disabled=true;
+ try{const data=f.type==='application/pdf'?await readFile(f):await toJpeg(f,1300,0.7);const r=await apiPost('pledge',{code:$('scode').value,email:$('semail').value,file:data});
+  if(!r.ok){$('err4').textContent=r.error;return;}showDone(mk('div',{},[mk('h3',{className:'ok',textContent:'Đã nộp bản cam kết',style:'font-size:30px'}),mk('p',{textContent:'Ban tổ chức đã nhận tệp của đội.'})]));
+ }catch(e){$('err4').textContent='Không gửi được tệp: '+e.message;}finally{busy(false);$('ssubmit').disabled=false;}};
+function tab(n){$('p1').classList.toggle('hide',n!==1);$('p2').classList.toggle('hide',n!==2);$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+
+nav();
+apiGet('config').then(c=>{CFG=Object.assign(CFG,c);drawConfig();}).catch(()=>{$('closed').classList.remove('hide');$('closed').textContent='Không kết nối được máy chủ. Vui lòng tải lại trang.';});
+</script></body></html>

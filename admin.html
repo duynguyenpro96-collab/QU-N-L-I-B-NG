@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Quản trị | PCC 2026</title>
+<style>
+:root{--bg:#060a1f;--card:#101a45;--line:#223066;--tx:#f3f5ff;--mu:#9aa5d1;--gold:#f5c04a;--red:#ff6b81;--ok:#35d07f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif}.w{max-width:1040px;margin:0 auto;padding:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+input,select,textarea{padding:8px;border:1px solid var(--line);border-radius:6px;background:#070d29;color:var(--tx);font:inherit;width:100%}textarea{min-height:200px;font-family:ui-monospace,monospace;font-size:13px}
+button{padding:7px 13px;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:6px;cursor:pointer;font:600 13px Inter}button.p{background:var(--gold);color:#1a1204}button.d{border-color:var(--red);color:var(--red)}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar .t.on{background:var(--gold);color:#1a1204}.sp{margin-left:auto}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:5px;text-align:left;vertical-align:top}.m{color:var(--mu);font-size:12px}.er{color:var(--red)}.okc{color:var(--ok)}.hide{display:none}.tw{overflow-x:auto}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:8px}label{font-size:12px;color:var(--mu);display:block;margin-bottom:2px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;background:#223066}.tag.Đã{background:#14532d}
+</style></head><body><div class="w">
+<div id="login" class="c hide" style="max-width:380px;margin:60px auto"><h2 style="margin-top:0">Đăng nhập quản trị</h2>
+<label>Email</label><input id="em" type="email" autocomplete="username"><label style="margin-top:8px">Mật khẩu</label><input id="pw" type="password" autocomplete="current-password"><div id="le" class="er" style="margin:8px 0"></div><button class="p" id="go">Đăng nhập</button></div>
+<div id="app" class="hide"><div class="bar" id="tabs"></div><div id="view"></div></div>
+</div>
+<script src="/print.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=pe;let ME=null,TAB='',TEAMS=[],STAT=[],ML=[],NAMES=[],EDIT='';
+const ROLE={owner:'Chủ sở hữu',btc:'Ban tổ chức',giamsat:'Giám sát'};
+const can=p=>ME&&(ME.perms.includes('*')||ME.perms.includes(p));
+async function A(act,o){o=o||{};const r=await fetch('/api/admin?action='+act+(o.q||''),{method:o.body?'POST':'GET',headers:{'Content-Type':'application/json'},body:o.body?JSON.stringify(o.body):undefined});
+ if(r.status===401){ME=null;boot();throw new Error('Hết phiên đăng nhập');}if(o.blob){if(!r.ok)throw new Error('Không có quyền hoặc lỗi');return r.blob();}return r.json();}
+async function boot(){const r=await (await fetch('/api/auth?action=me')).json();ME=r.user;$('login').classList.toggle('hide',!!ME);$('app').classList.toggle('hide',!ME);if(ME)menu();}
+$('go').onclick=async()=>{$('le').textContent='';const r=await (await fetch('/api/auth?action=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value,password:$('pw').value})})).json();if(r.ok){$('pw').value='';boot();}else $('le').textContent=r.error;};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click();};
+function menu(){const T=[['teams','Đội đăng ký','teams'],['matches','Trận đấu','matches'],['content','Nội dung & cấu hình','*'],['staff','Nhân sự & phân quyền','*'],['audit','Nhật ký','*']].filter(t=>can(t[2]));
+ $('tabs').innerHTML=T.map(t=>'<button class="t'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'<span class="sp m">'+E(ME.name)+' · '+ROLE[ME.role]+'</span><button id="out">Đăng xuất</button><a href="/" class="m">Xem website</a>';
+ $('out').onclick=async()=>{await fetch('/api/auth?action=logout',{method:'POST'});TAB='';boot();};
+ if(!T.find(t=>t[0]===TAB))TAB=T[0][0];go(TAB);}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t);};
+function go(t){TAB=t;document.querySelectorAll('#tabs .t').forEach(b=>b.classList.toggle('on',b.dataset.t===t));({teams:vTeams,matches:vMatches,content:vContent,staff:vStaff,audit:vAudit})[t]();}
+const blobUrl=async(a,q)=>URL.createObjectURL(await A(a,{q:q,blob:true}));
+
+/* ---- Đội ---- */
+async function vTeams(){const d=await A('teams');TEAMS=d.teams;STAT=d.statuses;drawTeams();}
+function drawTeams(){
+ const fs=($('fs')||{}).value||'',fq=(($('fq')||{}).value||'').toLowerCase();
+ const L=TEAMS.map((t,i)=>[t,i]).filter(x=>(!fs||x[0].status===fs)&&(!fq||(x[0].teamName+x[0].code+x[0].members.map(m=>m.name+m.mssv).join(' ')).toLowerCase().includes(fq)));
+ $('view').innerHTML='<div class="bar"><select id="fs" style="width:auto"><option value="">Tất cả trạng thái</option>'+STAT.map(s=>'<option'+(s===fs?' selected':'')+'>'+E(s)+'</option>').join('')+'</select><input id="fq" style="width:240px" placeholder="Tìm tên đội, mã, họ tên, MSSV" value="'+E(fq)+'">'+(can('export')?'<button id="ex">Xuất CSV</button>':'')+'<span class="m">'+TEAMS.length+' đội · '+TEAMS.reduce((a,t)=>a+t.memberCount,0)+' thành viên · '+TEAMS.filter(t=>t.pledgeAt).length+' đã nộp cam kết</span></div>'+
+ (L.map(x=>{const t=x[0],i=x[1];return '<div class="c"><b>'+E(t.teamName)+'</b> · '+E(t.code)+' · Khóa '+E(t.khoa)+' · Áo '+E(t.color)+'<div class="m">'+E(t.createdAt)+' · '+E(t.captain.name)+' '+E(t.captain.phone)+' · '+E(t.email)+'</div>'+
+ (t.warnings&&t.warnings.length?'<div class="er">'+t.warnings.map(E).join('; ')+'</div>':'')+'<div class="m">Cam kết đã ký: '+(t.pledgeAt?'<span class="okc">có ('+E(t.pledgeAt)+')</span>':'chưa nộp')+'</div>'+
+ '<div class="bar" style="margin:8px 0 4px">'+(can('status')?'<select data-st="'+i+'" style="width:auto">'+STAT.map(s=>'<option'+(s===t.status?' selected':'')+'>'+E(s)+'</option>').join('')+'</select>':'<span class="tag">'+E(t.status)+'</span>')+
+ '<button data-a="don" data-i="'+i+'">In đơn</button><button data-a="ck" data-i="'+i+'">In cam kết</button>'+(t.pledgeAt?'<button data-a="pl" data-i="'+i+'">Xem cam kết đã ký</button>':'')+(ME.role==='owner'?'<button class="d" data-a="del" data-i="'+i+'">Xóa đội</button>':'')+'</div>'+
+ '<div class="tw"><table><tr><th>#</th><th>Họ tên</th><th>MSSV</th><th>Áo</th><th>SĐT</th><th></th></tr>'+t.members.map(m=>'<tr><td>'+m.order+'</td><td>'+E(m.name)+(m.captain?' (ĐT)':'')+'</td><td>'+E(m.mssv)+'</td><td>'+E(m.jersey)+'</td><td>'+E(m.phone)+'</td><td>'+(m.mime?'<button data-a="ph" data-i="'+i+'" data-o="'+m.order+'">Ảnh</button>':'')+'</td></tr>').join('')+'</table></div></div>';}).join('')||'<p class="m">Không có đội phù hợp.</p>');
+ $('fs').onchange=drawTeams;$('fq').oninput=()=>{drawTeams();$('fq').focus();};if($('ex'))$('ex').onclick=async()=>{try{const u=await blobUrl('export');const a=document.createElement('a');a.href=u;a.download='PLC2026-danh-sach.csv';a.click();}catch(e){alert(e.message);}};
+}
+$('view').onchange=async e=>{const s=e.target.closest('[data-st]');if(!s)return;const t=TEAMS[s.dataset.st],r=await A('setStatus',{body:{code:t.code,status:s.value}});if(r.ok)t.status=s.value;else alert(r.error);};
+$('view').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const t=TEAMS[b.dataset.i],a=b.dataset.a;
+ if(a==='del'){if(prompt('Xóa vĩnh viễn đội "'+t.teamName+'" và toàn bộ dữ liệu? Gõ XOA để xác nhận.')!=='XOA')return;const r=await A('deleteTeam',{body:{code:t.code}});if(r.ok)vTeams();else alert(r.error);return;}
+ const w=window.open('','_blank');if(!w)return alert('Trình duyệt chặn cửa sổ mới.');
+ try{if(a==='ph'||a==='pl'){w.location.href=await blobUrl(a==='ph'?'photo':'pledge','&code='+t.code+(a==='ph'?'&i='+b.dataset.o:''));return;}
+  const members=await Promise.all(t.members.map(async m=>({name:m.name,mssv:m.mssv,jersey:m.jersey,phone:m.phone,captain:m.captain,photo:m.mime?await blobUrl('photo','&code='+t.code+'&i='+m.order):''})));
+  printDoc(w,a==='don'?'don':'camket',{code:t.code,teamName:t.teamName,khoa:t.khoa,color:t.color,email:t.email,members:members,captain:members.find(m=>m.captain)});}catch(err){w.close();alert('Lỗi: '+err.message);}};
+
+/* ---- Trận đấu ---- */
+const KS=['round','t1','t2','s1','s2','p1','p2','venue'];
+async function vMatches(){const [m,n]=await Promise.all([A('matches'),A('teamNames')]);ML=m.matches.sort((a,b)=>(a.kickoff||'9').localeCompare(b.kickoff||'9')||(a.round||'').localeCompare(b.round||''));NAMES=n.names;EDIT='';
+ const inp=(id,l,t)=>'<div><label>'+l+'</label><input id="'+id+'" '+(t?'type="'+t+'" ':'')+'></div>';
+ $('view').innerHTML='<div class="c"><div class="f">'+inp('round','Vòng (Bảng A, Tứ kết…)')+inp('t1','Đội 1')+inp('t2','Đội 2')+inp('s1','Bàn 1','number')+inp('s2','Bàn 2','number')+inp('p1','Luân lưu 1','number')+inp('p2','Luân lưu 2','number')+inp('kickoff','Giờ thi đấu','datetime-local')+inp('venue','Sân')+
+ '<div><label>Đang diễn ra</label><select id="live"><option value="">Không</option><option value="1">LIVE</option></select></div></div>'+
+ '<datalist id="tn">'+NAMES.map(x=>'<option>'+E(x)).join('')+'</datalist><datalist id="rd"><option>Bảng A<option>Bảng B<option>Bảng C<option>Bảng D<option>Vòng 16<option>Tứ kết<option>Bán kết<option>Chung kết<option>Tranh hạng ba</datalist>'+
+ '<button class="p" id="msv">Lưu trận</button> <button id="mcl">Xóa form</button> <span id="me" class="er"></span><p class="m">Bỏ trống Bàn khi chưa đá. Luân lưu chỉ nhập khi hòa ở vòng loại trực tiếp. Có thể nhập đội chờ như "Nhất bảng B". Website cập nhật sau tối đa ~30 giây.</p></div><div class="c tw"><table id="mtb"></table></div>';
+ $('round').setAttribute('list','rd');$('t1').setAttribute('list','tn');$('t2').setAttribute('list','tn');
+ $('mcl').onclick=clr;$('msv').onclick=async()=>{const b={id:EDIT,kickoff:$('kickoff').value,live:$('live').value==='1'};KS.forEach(k=>b[k]=$(k).value);const r=await A('saveMatch',{body:b});$('me').textContent=r.ok?'':r.error;if(r.ok)vMatches();};drawM();}
+function clr(){EDIT='';KS.concat(['kickoff']).forEach(k=>$(k).value='');$('live').value='';}
+function drawM(){$('mtb').innerHTML='<tr><th>Vòng</th><th>Đội 1</th><th>KQ</th><th>Đội 2</th><th>Giờ / Sân</th><th></th></tr>'+ML.map((m,i)=>'<tr><td>'+E(m.round)+'</td><td>'+E(m.t1)+'</td><td>'+(m.s1==null?'–':m.s1)+' : '+(m.s2==null?'–':m.s2)+(m.p1!=null?' ('+m.p1+'-'+m.p2+')':'')+(m.live?' <span class="tag">LIVE</span>':'')+'</td><td>'+E(m.t2)+'</td><td>'+E((m.kickoff||'').slice(0,16).replace('T',' '))+' '+E(m.venue)+'</td><td><button data-e="'+i+'">Sửa</button> <button class="d" data-d="'+i+'">Xóa</button></td></tr>').join('');
+ $('mtb').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e!=null){const m=ML[b.dataset.e];EDIT=m.id;KS.forEach(k=>$(k).value=m[k]==null?'':m[k]);$('kickoff').value=(m.kickoff||'').slice(0,16);$('live').value=m.live?'1':'';window.scrollTo(0,0);}else if(confirm('Xóa trận này?')){await A('deleteMatch',{body:{id:ML[b.dataset.d].id}});vMatches();}};}
+
+/* ---- Nội dung & cấu hình (chủ sở hữu) ---- */
+async function vContent(){const S=(await A('getContent')).settings;
+ const i=(id,l,v,t)=>'<div><label>'+l+'</label><input id="'+id+'" '+(t?'type="'+t+'" ':'')+'value="'+E(v)+'"></div>';
+ $('view').innerHTML='<div class="c"><h3 style="margin-top:0">Cấu hình giải</h3><div class="f">'+i('min','Số thành viên tối thiểu',S.min,'number')+i('max','Số thành viên tối đa',S.max,'number')+i('qualify','Số đội đi tiếp mỗi bảng',S.qualify,'number')+
+ i('openAt','Mở đăng ký (vd 2026-12-01T08:00:00+07:00)',S.openAt)+i('closeAt','Đóng đăng ký',S.closeAt)+i('kickoffAt','Giờ khai mạc (đếm ngược)',S.kickoffAt)+i('allowedEmailDomain','Chỉ nhận email @… (vd fpt.edu.vn)',S.allowedEmailDomain)+
+ i('rulesUrl','Link PDF điều lệ',S.rulesUrl)+i('heroImage','Link ảnh KV nền',S.heroImage)+i('contact','Liên hệ (hiện ở chân trang)',S.contact)+
+ '<div><label>Công bố danh sách đội</label><select id="publicTeamList"><option value="">Không (chỉ hiện số liệu)</option><option value="1"'+(S.publicTeamList?' selected':'')+'>Có (chỉ đội "Đã duyệt")</option></select></div></div></div>'+
+ '<div class="c"><h3 style="margin-top:0">Điều lệ</h3><p class="m">Dòng bắt đầu bằng <b># </b> là tiêu đề mục; các dòng bên dưới là từng điều khoản (có thể có hoặc không có dấu gạch đầu dòng).</p><textarea id="rulesText">'+E(S.rulesText)+'</textarea></div>'+
+ '<div class="c"><h3 style="margin-top:0">Nội dung bản cam kết</h3><p class="m">Mỗi dòng là một đoạn. Nội dung này được in trên bản cam kết của từng đội.</p><textarea id="pledgeText">'+E(S.pledgeText)+'</textarea></div><button class="p" id="sv">Lưu tất cả</button> <span id="cm"></span>';
+ $('sv').onclick=async()=>{const b={};['min','max','qualify','openAt','closeAt','kickoffAt','allowedEmailDomain','rulesUrl','heroImage','contact','rulesText','pledgeText'].forEach(k=>b[k]=$(k).value);b.publicTeamList=$('publicTeamList').value==='1';
+  const r=await A('saveContent',{body:b});$('cm').innerHTML=r.ok?'<span class="okc">Đã lưu. Website cập nhật trong vài chục giây.</span>':'<span class="er">'+E(r.error)+'</span>';};}
+
+/* ---- Nhân sự & phân quyền ---- */
+async function vStaff(){const d=await A('staff');
+ $('view').innerHTML='<div class="c"><h3 style="margin-top:0">Thêm tài khoản</h3><div class="f"><div><label>Họ tên</label><input id="sn"></div><div><label>Email</label><input id="se" type="email"></div><div><label>Mật khẩu (≥ 8 ký tự)</label><input id="sp" type="text"></div>'+
+ '<div><label>Vai trò</label><select id="sr"><option value="btc">Ban tổ chức</option><option value="giamsat">Giám sát / Trọng tài</option></select></div></div><button class="p" id="sa">Tạo tài khoản</button> <span id="sm" class="er"></span>'+
+ '<p class="m">Ban tổ chức: xem thông tin đội & cá nhân, duyệt đội, nhập kết quả, xuất danh sách. Giám sát: chỉ nhập kết quả trận đấu, không thấy thông tin cá nhân. Chủ sở hữu (OWNER_EMAIL) có toàn quyền.</p></div>'+
+ '<div class="c tw"><table><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th></th></tr>'+d.staff.map(s=>'<tr><td>'+E(s.name)+'</td><td>'+E(s.email)+'</td><td><select data-r="'+E(s.uid)+'" style="width:auto"><option value="btc"'+(s.role==='btc'?' selected':'')+'>Ban tổ chức</option><option value="giamsat"'+(s.role==='giamsat'?' selected':'')+'>Giám sát</option></select></td><td>'+(s.active===false?'<span class="er">Đã khóa</span>':'<span class="okc">Hoạt động</span>')+'</td>'+
+ '<td><button data-t="'+E(s.uid)+'" data-v="'+(s.active===false?1:0)+'">'+(s.active===false?'Mở khóa':'Khóa')+'</button> <button data-p="'+E(s.uid)+'">Đổi mật khẩu</button> <button class="d" data-x="'+E(s.uid)+'">Xóa</button></td></tr>').join('')+'</table></div>';
+ $('sa').onclick=async()=>{const r=await A('staffCreate',{body:{name:$('sn').value,email:$('se').value,password:$('sp').value,role:$('sr').value}});$('sm').textContent=r.ok?'':r.error;if(r.ok)vStaff();};
+ $('view').onchange=async e=>{const s=e.target.closest('[data-r]');if(s){const r=await A('staffUpdate',{body:{uid:s.dataset.r,role:s.value}});if(!r.ok)alert(r.error);}};
+ $('view').onclick=async e=>{const b=e.target.closest('button');if(!b)return;let r;
+  if(b.dataset.t)r=await A('staffUpdate',{body:{uid:b.dataset.t,active:b.dataset.v==='1'}});
+  else if(b.dataset.p){const p=prompt('Mật khẩu mới (≥ 8 ký tự):');if(!p)return;r=await A('staffUpdate',{body:{uid:b.dataset.p,password:p}});}
+  else if(b.dataset.x){if(!confirm('Xóa tài khoản này?'))return;r=await A('staffDelete',{body:{uid:b.dataset.x}});}else return;
+  if(r.ok)vStaff();else alert(r.error);};}
+
+/* ---- Nhật ký ---- */
+async function vAudit(){const d=await A('audit');$('view').innerHTML='<div class="c tw"><p class="m">200 thao tác gần nhất, gồm cả việc xem dữ liệu cá nhân.</p><table><tr><th>Thời gian</th><th>Tài khoản</th><th>Vai trò</th><th>Thao tác</th><th>Chi tiết</th></tr>'+d.logs.map(l=>'<tr><td>'+E(l.at)+'</td><td>'+E(l.email)+'</td><td>'+E(ROLE[l.role]||l.role)+'</td><td>'+E(l.action)+'</td><td>'+E(l.detail)+'</td></tr>').join('')+'</table></div>';}
+boot();
+</script></body></html>
